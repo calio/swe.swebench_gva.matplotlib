@@ -1699,6 +1699,28 @@ def test_hist_unequal_bins_density():
     assert_allclose(mpl_heights, np_heights)
 
 
+def test_hist_range_density():
+    # Test that range parameter is respected when density=True
+    # https://github.com/matplotlib/matplotlib/issues/13989
+    np.random.seed(42)
+    data = np.random.rand(10)
+    
+    # Test with range and density=True
+    _, bins, _ = plt.hist(data, bins="auto", range=(0, 1), density=True)
+    assert bins[0] == 0.0, f"Expected first bin to be 0.0, got {bins[0]}"
+    assert bins[-1] == 1.0, f"Expected last bin to be 1.0, got {bins[-1]}"
+    
+    # Test with range and density=False
+    _, bins2, _ = plt.hist(data, bins="auto", range=(0, 1), density=False)
+    assert bins2[0] == 0.0, f"Expected first bin to be 0.0, got {bins2[0]}"
+    assert bins2[-1] == 1.0, f"Expected last bin to be 1.0, got {bins2[-1]}"
+    
+    # Test with custom range
+    _, bins3, _ = plt.hist(data, bins="auto", range=(0.2, 0.8), density=True)
+    assert bins3[0] == 0.2, f"Expected first bin to be 0.2, got {bins3[0]}"
+    assert bins3[-1] == 0.8, f"Expected last bin to be 0.8, got {bins3[-1]}"
+
+
 def test_hist_datetime_datasets():
     data = [[datetime.datetime(2017, 1, 1), datetime.datetime(2017, 1, 1)],
             [datetime.datetime(2017, 1, 1), datetime.datetime(2017, 1, 2)]]
