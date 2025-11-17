@@ -1736,3 +1736,23 @@ def test_view_init_vertical_axis(
         tickdir_expected = tickdirs_expected[i]
         tickdir_actual = axis._get_tickdir()
         np.testing.assert_array_equal(tickdir_expected, tickdir_actual)
+
+
+def test_set_visible_3d():
+    """Test that set_visible(False) works for 3D axes."""
+    fig = plt.figure()
+    ax = fig.add_subplot(projection='3d')
+    ax.scatter(1, 1, 1)
+    
+    # Verify axes is visible by default
+    assert ax.get_visible()
+    
+    # Set axes to invisible
+    ax.set_visible(False)
+    assert not ax.get_visible()
+    
+    # Draw should not raise an error and should respect visibility
+    fig.canvas.draw()
+    
+    # Verify that the axes is still invisible after drawing
+    assert not ax.get_visible()
