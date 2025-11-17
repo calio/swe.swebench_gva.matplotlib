@@ -112,6 +112,29 @@ class TestStrCategoryConverter:
             actual = self.cc.convert(data, self.unit, self.ax)
         np.testing.assert_allclose(actual, np.array([1., 2., 3.]))
 
+    def test_convert_empty_array(self):
+        # Empty data should not trigger deprecation warning
+        data = np.array([], dtype=float)
+        with pytest.warns(None) as record:
+            actual = self.cc.convert(data, self.unit, self.ax)
+        # Filter out any non-deprecation warnings
+        deprecation_warnings = [w for w in record
+                                if issubclass(w.category,
+                                              MatplotlibDeprecationWarning)]
+        assert len(deprecation_warnings) == 0
+        np.testing.assert_array_equal(actual, np.array([]))
+
+    def test_convert_empty_list(self):
+        # Empty list should not trigger deprecation warning
+        with pytest.warns(None) as record:
+            actual = self.cc.convert([], self.unit, self.ax)
+        # Filter out any non-deprecation warnings
+        deprecation_warnings = [w for w in record
+                                if issubclass(w.category,
+                                              MatplotlibDeprecationWarning)]
+        assert len(deprecation_warnings) == 0
+        np.testing.assert_array_equal(actual, np.array([]))
+
     @pytest.mark.parametrize("fvals", fvalues, ids=fids)
     def test_convert_fail(self, fvals):
         with pytest.raises(TypeError):
