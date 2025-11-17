@@ -282,3 +282,42 @@ def test_dynamic_norm():
 def test_vertexselector():
     line, = plt.plot([0, 1], picker=True)
     pickle.loads(pickle.dumps(VertexSelector(line)))
+
+
+def test_draggable_legend():
+    """Test that figures with draggable legends can be pickled."""
+    fig = plt.figure()
+    ax = fig.add_subplot(111)
+    ax.plot([0, 1, 2, 3, 4], [40, 43, 45, 47, 48], label="speed")
+    leg = ax.legend()
+    leg.set_draggable(True)
+    
+    # Should be able to pickle the figure
+    pickled = pickle.dumps(fig)
+    
+    # Should be able to unpickle the figure
+    fig2 = pickle.loads(pickled)
+    
+    # The legend should still be draggable after unpickling
+    assert fig2.axes[0].get_legend().get_draggable()
+
+
+def test_draggable_annotation():
+    """Test that figures with draggable annotations can be pickled."""
+    fig = plt.figure()
+    ax = fig.add_subplot(111)
+    ax.plot([0, 1, 2, 3, 4], [40, 43, 45, 47, 48])
+    
+    # Add a draggable annotation
+    ann = ax.annotate("test", xy=(2, 45), xytext=(3, 46),
+                      arrowprops=dict(arrowstyle="->"))
+    ann.set_draggable(True)
+    
+    # Should be able to pickle the figure
+    pickled = pickle.dumps(fig)
+    
+    # Should be able to unpickle the figure
+    fig2 = pickle.loads(pickled)
+    
+    # The annotation should still be draggable after unpickling
+    assert fig2.axes[0].texts[0].get_draggable()

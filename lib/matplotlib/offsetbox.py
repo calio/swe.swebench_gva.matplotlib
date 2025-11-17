@@ -1580,6 +1580,21 @@ class DraggableBase:
     def finalize_offset(self):
         pass
 
+    def __getstate__(self):
+        """Return state for pickling, excluding the unpicklable canvas."""
+        state = self.__dict__.copy()
+        # Remove the unpicklable canvas reference
+        state.pop('canvas', None)
+        # Also remove the background if it exists (it's a canvas-specific object)
+        state.pop('background', None)
+        return state
+
+    def __setstate__(self, state):
+        """Restore state from pickling, reconstructing the canvas reference."""
+        self.__dict__.update(state)
+        # Restore the canvas reference from the ref_artist
+        self.canvas = self.ref_artist.figure.canvas
+
 
 class DraggableOffsetBox(DraggableBase):
     def __init__(self, ref_artist, offsetbox, use_blit=False):
