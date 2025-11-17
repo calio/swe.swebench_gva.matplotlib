@@ -8195,3 +8195,24 @@ def test_bar_leading_nan():
         for b in rest:
             assert np.isfinite(b.xy).all()
             assert np.isfinite(b.get_width())
+
+
+def test_bar_all_nan():
+    """Test that bar() handles all-nan data without raising StopIteration."""
+    fig, ax = plt.subplots()
+    
+    # Test with all-nan x values
+    bars = ax.bar([np.nan], [1.0])
+    assert len(bars) == 1
+    
+    # Test with all-nan y values
+    bars = ax.bar([1.0], [np.nan])
+    assert len(bars) == 1
+    
+    # Test with all-nan x and y values
+    bars = ax.bar([np.nan], [np.nan])
+    assert len(bars) == 1
+    
+    # Test with multiple all-nan values
+    bars = ax.bar([np.nan, np.nan], [np.nan, np.nan])
+    assert len(bars) == 2

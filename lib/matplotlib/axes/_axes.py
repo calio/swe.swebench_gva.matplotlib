@@ -2180,12 +2180,12 @@ class Axes(_AxesBase):
             # wrap numpy arrays.
             try:
                 x0 = cbook._safe_first_finite(x0)
-            except (TypeError, IndexError, KeyError):
+            except (TypeError, IndexError, KeyError, StopIteration):
                 pass
 
             try:
                 x = cbook._safe_first_finite(xconv)
-            except (TypeError, IndexError, KeyError):
+            except (TypeError, IndexError, KeyError, StopIteration):
                 x = xconv
 
             delist = False
@@ -2829,11 +2829,17 @@ class Axes(_AxesBase):
         """
         # process the unit information
         if len(xranges):
-            xdata = cbook._safe_first_finite(xranges)
+            try:
+                xdata = cbook._safe_first_finite(xranges)
+            except (TypeError, StopIteration):
+                xdata = None
         else:
             xdata = None
         if len(yrange):
-            ydata = cbook._safe_first_finite(yrange)
+            try:
+                ydata = cbook._safe_first_finite(yrange)
+            except (TypeError, StopIteration):
+                ydata = None
         else:
             ydata = None
         self._process_unit_info(
@@ -3466,6 +3472,11 @@ class Axes(_AxesBase):
             Otherwise, fallback to casting to an object array.
             """
 
+            try:
+                first_element = cbook._safe_first_finite(err)
+            except (TypeError, StopIteration):
+                first_element = None
+
             if (
                     # make sure it is not a scalar
                     np.iterable(err) and
@@ -3475,10 +3486,10 @@ class Axes(_AxesBase):
                     # safe_first_element because getitem is index-first not
                     # location first on pandas objects so err[0] almost always
                     # fails.
-                    isinstance(cbook._safe_first_finite(err), np.ndarray)
+                    isinstance(first_element, np.ndarray)
             ):
                 # Get the type of the first element
-                atype = type(cbook._safe_first_finite(err))
+                atype = type(first_element)
                 # Promote the outer container to match the inner container
                 if atype is np.ndarray:
                     # Converts using np.asarray, because data cannot
@@ -4356,10 +4367,15 @@ class Axes(_AxesBase):
             c = (facecolors if facecolors is not None
                  else "b" if mpl.rcParams['_internal.classic_mode']
                  else get_next_color_func())
+        try:
+            c_first = cbook._safe_first_finite(c)
+        except (TypeError, StopIteration):
+            c_first = None
+
         c_is_string_or_strings = (
             isinstance(c, str)
             or (np.iterable(c) and len(c) > 0
-                and isinstance(cbook._safe_first_finite(c), str)))
+                and isinstance(c_first, str)))
 
         def invalid_shape_exception(csize, xsize):
             return ValueError(
