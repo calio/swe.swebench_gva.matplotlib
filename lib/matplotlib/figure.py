@@ -2276,10 +2276,54 @@ class SubFigure(FigureBase):
         gs = self._subplotspec.get_gridspec()
         wr = np.asarray(gs.get_width_ratios())
         hr = np.asarray(gs.get_height_ratios())
-        dx = wr[self._subplotspec.colspan].sum() / wr.sum()
-        dy = hr[self._subplotspec.rowspan].sum() / hr.sum()
-        x0 = wr[:self._subplotspec.colspan.start].sum() / wr.sum()
-        y0 = 1 - hr[:self._subplotspec.rowspan.stop].sum() / hr.sum()
+        
+        # Get wspace and hspace from the gridspec
+        wspace = gs.wspace if gs.wspace is not None else 0
+        hspace = gs.hspace if gs.hspace is not None else 0
+        
+        # Get the number of rows and columns
+        nrows, ncols = gs.get_geometry()
+        
+        # Calculate cell dimensions accounting for spacing
+        # Similar to GridSpec.get_grid_positions()
+        # For subfigures, we work in normalized coordinates (0 to 1)
+        cell_h = 1.0 / (nrows + hspace * (nrows - 1))
+        sep_h = hspace * cell_h
+        cell_w = 1.0 / (ncols + wspace * (ncols - 1))
+        sep_w = wspace * cell_w
+        
+        # Calculate normalized width and height ratios
+        norm_h = cell_h * nrows / hr.sum()
+        norm_w = cell_w * ncols / wr.sum()
+        
+        # Calculate cell heights and widths
+        cell_heights = [r * norm_h for r in hr]
+        cell_widths = [r * norm_w for r in wr]
+        
+        # Calculate separators (0 before first cell, sep_h/sep_w between cells)
+        sep_heights = [0] + ([sep_h] * (nrows - 1))
+        sep_widths = [0] + ([sep_w] * (ncols - 1))
+        
+        # Calculate cumulative positions
+        cell_hs = np.cumsum(np.column_stack([sep_heights, cell_heights]).flat)
+        cell_ws = np.cumsum(np.column_stack([sep_widths, cell_widths]).flat)
+        
+        # Get the positions for this subfigure
+        rowspan = self._subplotspec.rowspan
+        colspan = self._subplotspec.colspan
+        
+        # Calculate x0 (from left)
+        x0 = cell_ws[colspan.start * 2]
+        # Calculate y0 (from bottom, then convert to top)
+        y_bottom = cell_hs[rowspan.start * 2]
+        
+        # Calculate width and height
+        dx = cell_ws[colspan.stop * 2 - 1] - cell_ws[colspan.start * 2]
+        dy = cell_hs[rowspan.stop * 2 - 1] - cell_hs[rowspan.start * 2]
+        
+        # Convert y_bottom to y0 (from top)
+        y0 = 1 - (y_bottom + dy)
+        
         if self.bbox_relative is None:
             self.bbox_relative = Bbox.from_bounds(x0, y0, dx, dy)
         else:
