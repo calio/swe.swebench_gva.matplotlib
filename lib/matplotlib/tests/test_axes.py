@@ -3036,6 +3036,44 @@ def test_stackplot_baseline():
     axs[1, 1].stackplot(range(100), d.T, baseline='weighted_wiggle')
 
 
+def test_stackplot_with_twinx():
+    """Test that stackplot with twinx doesn't corrupt dataLims (issue #26208)."""
+    df1_index = ['16 May', '17 May']
+    df1_values = [-22.717708333333402, 26.584999999999937]
+    df2_values = [-0.08501399999999998, -2.9833019999999966]
+
+    fig, ax1 = plt.subplots()
+
+    # Plot stackplot on ax1
+    ax1.stackplot(df1_index, df1_values)
+    ax1_datalim_after_stackplot = ax1.dataLim.intervaly.copy()
+
+    # Create twinx
+    ax2 = ax1.twinx()
+    ax1_datalim_after_twinx = ax1.dataLim.intervaly.copy()
+
+    # Plot on ax2
+    ax2.plot(df1_index, df2_values)
+    ax1_datalim_after_plot = ax1.dataLim.intervaly.copy()
+
+    # Check that ax1's dataLim hasn't been corrupted
+    # It should not be ±inf
+    assert np.isfinite(ax1_datalim_after_stackplot).all(), \
+        "ax1 dataLim should be finite after stackplot"
+    assert np.isfinite(ax1_datalim_after_twinx).all(), \
+        "ax1 dataLim should be finite after twinx"
+    assert np.isfinite(ax1_datalim_after_plot).all(), \
+        "ax1 dataLim should be finite after plot on ax2"
+
+    # Check that ax1's dataLim hasn't changed after twinx and plot on ax2
+    np.testing.assert_array_equal(ax1_datalim_after_stackplot,
+                                   ax1_datalim_after_twinx,
+                                   err_msg="ax1 dataLim should not change after twinx")
+    np.testing.assert_array_equal(ax1_datalim_after_stackplot,
+                                   ax1_datalim_after_plot,
+                                   err_msg="ax1 dataLim should not change after plot on ax2")
+
+
 def _bxp_test_helper(
         stats_kwargs={}, transform_stats=lambda s: s, bxp_kwargs={}):
     np.random.seed(937)
