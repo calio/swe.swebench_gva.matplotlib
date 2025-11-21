@@ -2156,7 +2156,20 @@ class SpanSelector(_SelectorWidget):
             self.artists.append(self._rect)
 
     def _setup_edge_handle(self, props):
-        self._edge_handles = ToolLineHandles(self.ax, self.extents,
+        # Initialize edge handles with positions within the current axis limits
+        # to avoid forcing autoscale to include 0
+        if self.direction == 'horizontal':
+            xlim = self.ax.get_xlim()
+            # Use positions at 1/3 and 2/3 of the axis range
+            positions = [xlim[0] + (xlim[1] - xlim[0]) / 3,
+                        xlim[0] + 2 * (xlim[1] - xlim[0]) / 3]
+        else:
+            ylim = self.ax.get_ylim()
+            # Use positions at 1/3 and 2/3 of the axis range
+            positions = [ylim[0] + (ylim[1] - ylim[0]) / 3,
+                        ylim[0] + 2 * (ylim[1] - ylim[0]) / 3]
+        
+        self._edge_handles = ToolLineHandles(self.ax, positions,
                                              direction=self.direction,
                                              line_props=props,
                                              useblit=self.useblit)
@@ -2427,13 +2440,19 @@ class ToolLineHandles:
             position x, y
         """
         if self.direction == 'horizontal':
+            # Use the middle of the y-axis limits to avoid forcing autoscale to include 0
+            ylim = self.ax.get_ylim()
+            y_ref = (ylim[0] + ylim[1]) / 2
             p_pts = np.array([
-                self.ax.transData.transform((p, 0))[0] for p in self.positions
+                self.ax.transData.transform((p, y_ref))[0] for p in self.positions
                 ])
             dist = abs(p_pts - x)
         else:
+            # Use the middle of the x-axis limits to avoid forcing autoscale to include 0
+            xlim = self.ax.get_xlim()
+            x_ref = (xlim[0] + xlim[1]) / 2
             p_pts = np.array([
-                self.ax.transData.transform((0, p))[1] for p in self.positions
+                self.ax.transData.transform((x_ref, p))[1] for p in self.positions
                 ])
             dist = abs(p_pts - y)
         index = np.argmin(dist)
