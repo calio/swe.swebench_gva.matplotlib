@@ -160,6 +160,33 @@ def test_unregister_builtin_cmap():
             cm.unregister_cmap(name)
 
 
+def test_register_cmap_with_different_name():
+    """Test that registering a colormap with a different name works correctly.
+    
+    This is a regression test for issue where registering a colormap with a
+    different name than its internal name would cause the internal name to be
+    used instead of the registered name.
+    """
+    # Create a colormap with an internal name
+    my_cmap_data = [[1.5e-03, 4.7e-04, 1.4e-02],
+                     [2.3e-03, 1.3e-03, 1.8e-02],
+                     [3.3e-03, 2.3e-03, 2.4e-02]]
+    my_cmap = mcolors.LinearSegmentedColormap.from_list(
+        'some_cmap_name', my_cmap_data)
+    
+    # Register it with a different name
+    mpl.colormaps.register(my_cmap, name='my_cmap_name')
+    
+    # Retrieve the registered colormap
+    retrieved_cmap = mpl.colormaps['my_cmap_name']
+    
+    # The retrieved colormap should have the registered name, not the internal name
+    assert retrieved_cmap.name == 'my_cmap_name'
+    
+    # Clean up
+    mpl.colormaps.unregister('my_cmap_name')
+
+
 def test_colormap_copy():
     cmap = plt.cm.Reds
     copied_cmap = copy.copy(cmap)

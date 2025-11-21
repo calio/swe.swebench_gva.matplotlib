@@ -145,7 +145,9 @@ class ColormapRegistry(Mapping):
             _api.warn_external(f"Overwriting the cmap {name!r} "
                                "that was already in the registry.")
 
-        self._cmaps[name] = cmap.copy()
+        cmap_copy = cmap.copy()
+        cmap_copy.name = name
+        self._cmaps[name] = cmap_copy
 
     def unregister(self, name):
         """
