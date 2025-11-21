@@ -1308,6 +1308,12 @@ class _AxesBase(martist.Artist):
         self._get_patches_for_fill = _process_plot_var_args(self, 'fill')
 
         self._gridOn = mpl.rcParams['axes.grid']
+        # Deparent all children before clearing the list
+        for child in self._children:
+            if hasattr(child, 'axes') and child.axes is self:
+                child.axes = None
+            if hasattr(child, 'figure') and child.figure is self.figure:
+                child.figure = None
         self._children = []
         self._mouseover_set = _OrderedSet()
         self.child_axes = []

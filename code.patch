@@ -1,0 +1,90 @@
+diff --git a/lib/matplotlib/axes/_base.py b/lib/matplotlib/axes/_base.py
+index 90b0bf117e..89e97758de 100644
+--- a/lib/matplotlib/axes/_base.py
++++ b/lib/matplotlib/axes/_base.py
+@@ -1308,6 +1308,12 @@ class _AxesBase(martist.Artist):
+         self._get_patches_for_fill = _process_plot_var_args(self, 'fill')
+ 
+         self._gridOn = mpl.rcParams['axes.grid']
++        # Deparent all children before clearing the list
++        for child in self._children:
++            if hasattr(child, 'axes') and child.axes is self:
++                child.axes = None
++            if hasattr(child, 'figure') and child.figure is self.figure:
++                child.figure = None
+         self._children = []
+         self._mouseover_set = _OrderedSet()
+         self.child_axes = []
+diff --git a/lib/matplotlib/figure.py b/lib/matplotlib/figure.py
+index 6c18ba1a64..f0568c4a19 100644
+--- a/lib/matplotlib/figure.py
++++ b/lib/matplotlib/figure.py
+@@ -949,6 +949,13 @@ default: %(va)s
+             ax.clear()
+             self.delaxes(ax)  # Remove ax from self._axstack.
+ 
++        # Deparent all artists before clearing the lists
++        for artist_list in [self.artists, self.lines, self.patches, self.texts, 
++                            self.images, self.legends]:
++            for artist in artist_list:
++                if hasattr(artist, 'figure') and artist.figure is self:
++                    artist.figure = None
++        
+         self.artists = []
+         self.lines = []
+         self.patches = []
+diff --git a/lib/matplotlib/tests/test_artist.py b/lib/matplotlib/tests/test_artist.py
+index 7e302784c3..354271331d 100644
+--- a/lib/matplotlib/tests/test_artist.py
++++ b/lib/matplotlib/tests/test_artist.py
+@@ -214,6 +214,50 @@ def test_remove():
+     assert ax.stale
+ 
+ 
++def test_cla_deparents_artists():
++    """Test that cla() unsets the .axes and .figure attributes of deparented artists."""
++    fig, ax = plt.subplots()
++    im = ax.imshow(np.arange(36).reshape(6, 6))
++    ln, = ax.plot(range(5))
++
++    # Verify artists are parented
++    assert im.axes is ax
++    assert ln.axes is ax
++    assert im.figure is fig
++    assert ln.figure is fig
++
++    # Clear the axes
++    ax.cla()
++
++    # Verify artists are deparented
++    assert im.axes is None
++    assert ln.axes is None
++    assert im.figure is None
++    assert ln.figure is None
++
++
++def test_clf_deparents_artists():
++    """Test that clf() unsets the .axes and .figure attributes of deparented artists."""
++    fig, ax = plt.subplots()
++    im = ax.imshow(np.arange(36).reshape(6, 6))
++    ln, = ax.plot(range(5))
++
++    # Verify artists are parented
++    assert im.axes is ax
++    assert ln.axes is ax
++    assert im.figure is fig
++    assert ln.figure is fig
++
++    # Clear the figure
++    fig.clf()
++
++    # Verify artists are deparented
++    assert im.axes is None
++    assert ln.axes is None
++    assert im.figure is None
++    assert ln.figure is None
++
++
+ @image_comparison(["default_edges.png"], remove_text=True, style='default')
+ def test_default_edges():
+     # Remove this line when this test image is regenerated.

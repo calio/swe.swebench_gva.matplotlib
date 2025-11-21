@@ -214,6 +214,50 @@ def test_remove():
     assert ax.stale
 
 
+def test_cla_deparents_artists():
+    """Test that cla() unsets the .axes and .figure attributes of deparented artists."""
+    fig, ax = plt.subplots()
+    im = ax.imshow(np.arange(36).reshape(6, 6))
+    ln, = ax.plot(range(5))
+
+    # Verify artists are parented
+    assert im.axes is ax
+    assert ln.axes is ax
+    assert im.figure is fig
+    assert ln.figure is fig
+
+    # Clear the axes
+    ax.cla()
+
+    # Verify artists are deparented
+    assert im.axes is None
+    assert ln.axes is None
+    assert im.figure is None
+    assert ln.figure is None
+
+
+def test_clf_deparents_artists():
+    """Test that clf() unsets the .axes and .figure attributes of deparented artists."""
+    fig, ax = plt.subplots()
+    im = ax.imshow(np.arange(36).reshape(6, 6))
+    ln, = ax.plot(range(5))
+
+    # Verify artists are parented
+    assert im.axes is ax
+    assert ln.axes is ax
+    assert im.figure is fig
+    assert ln.figure is fig
+
+    # Clear the figure
+    fig.clf()
+
+    # Verify artists are deparented
+    assert im.axes is None
+    assert ln.axes is None
+    assert im.figure is None
+    assert ln.figure is None
+
+
 @image_comparison(["default_edges.png"], remove_text=True, style='default')
 def test_default_edges():
     # Remove this line when this test image is regenerated.

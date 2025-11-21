@@ -949,6 +949,13 @@ default: %(va)s
             ax.clear()
             self.delaxes(ax)  # Remove ax from self._axstack.
 
+        # Deparent all artists before clearing the lists
+        for artist_list in [self.artists, self.lines, self.patches, self.texts, 
+                            self.images, self.legends]:
+            for artist in artist_list:
+                if hasattr(artist, 'figure') and artist.figure is self:
+                    artist.figure = None
+        
         self.artists = []
         self.lines = []
         self.patches = []
