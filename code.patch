@@ -1,0 +1,91 @@
+diff --git a/lib/matplotlib/contour.py b/lib/matplotlib/contour.py
+index 144eadeae2..8e8ab3ef92 100644
+--- a/lib/matplotlib/contour.py
++++ b/lib/matplotlib/contour.py
+@@ -1123,7 +1123,15 @@ class ContourSet(cm.ScalarMappable, ContourLabeler):
+         """
+         if self.levels is None:
+             if len(args) == 0:
+-                levels_arg = 7  # Default, hard-wired.
++                # For boolean inputs, default to [0.5] for line contours
++                # or [0, 0.5, 1] for filled contours
++                if getattr(self, '_is_bool_input', False):
++                    if self.filled:
++                        levels_arg = [0, 0.5, 1]
++                    else:
++                        levels_arg = [0.5]
++                else:
++                    levels_arg = 7  # Default, hard-wired.
+             else:
+                 levels_arg = args[0]
+         else:
+@@ -1396,6 +1404,7 @@ class QuadContourSet(ContourSet):
+             self._mins = args[0]._mins
+             self._maxs = args[0]._maxs
+             self._algorithm = args[0]._algorithm
++            self._is_bool_input = getattr(args[0], '_is_bool_input', False)
+         else:
+             import contourpy
+ 
+@@ -1447,10 +1456,16 @@ class QuadContourSet(ContourSet):
+             fn = 'contour'
+         nargs = len(args)
+         if nargs <= 2:
++            # Detect if input is boolean before converting to float64
++            z_input = np.asarray(args[0])
++            self._is_bool_input = z_input.dtype == np.bool_
+             z = ma.asarray(args[0], dtype=np.float64)
+             x, y = self._initialize_x_y(z)
+             args = args[1:]
+         elif nargs <= 4:
++            # Detect if input is boolean before converting to float64
++            z_input = np.asarray(args[2])
++            self._is_bool_input = z_input.dtype == np.bool_
+             x, y, z = self._check_xyz(args[:3], kwargs)
+             args = args[3:]
+         else:
+diff --git a/lib/matplotlib/tests/test_contour.py b/lib/matplotlib/tests/test_contour.py
+index e42206b8cb..4065f2fd56 100644
+--- a/lib/matplotlib/tests/test_contour.py
++++ b/lib/matplotlib/tests/test_contour.py
+@@ -693,3 +693,40 @@ def test_contour_remove():
+     assert ax.get_children() != orig_children
+     cs.remove()
+     assert ax.get_children() == orig_children
++
++
++def test_contour_bool_array():
++    # Test auto-detection of boolean arrays and default levels to [0.5]
++    # https://github.com/matplotlib/matplotlib/issues/24870
++    ii, jj = np.ogrid[:10, :10]
++    im_bool = (ii + jj) % 5 < 3
++    
++    fig, ax = plt.subplots()
++    
++    # Test 1: Boolean array with default levels should use [0.5]
++    cs_bool = ax.contour(im_bool)
++    assert len(cs_bool.levels) == 1
++    assert cs_bool.levels[0] == 0.5
++    
++    # Test 2: Boolean array with explicit levels should respect them
++    cs_bool_explicit = ax.contour(im_bool, levels=[0.3, 0.7])
++    assert len(cs_bool_explicit.levels) == 2
++    assert_array_almost_equal(cs_bool_explicit.levels, [0.3, 0.7])
++    
++    # Test 3: Float array should still use default 7 levels
++    im_float = im_bool.astype(float)
++    cs_float = ax.contour(im_float)
++    assert len(cs_float.levels) > 1
++    
++    # Test 4: Boolean array with x, y coordinates
++    x = np.arange(10)
++    y = np.arange(10)
++    cs_bool_xy = ax.contour(x, y, im_bool)
++    assert len(cs_bool_xy.levels) == 1
++    assert cs_bool_xy.levels[0] == 0.5
++    
++    # Test 5: contourf with boolean array
++    cs_bool_f = ax.contourf(im_bool)
++    # For filled contours, we need at least 2 levels, so default is [0, 0.5, 1]
++    assert len(cs_bool_f.levels) == 3
++    assert_array_almost_equal(cs_bool_f.levels, [0, 0.5, 1])

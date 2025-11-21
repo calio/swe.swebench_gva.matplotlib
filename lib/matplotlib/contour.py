@@ -1123,7 +1123,15 @@ class ContourSet(cm.ScalarMappable, ContourLabeler):
         """
         if self.levels is None:
             if len(args) == 0:
-                levels_arg = 7  # Default, hard-wired.
+                # For boolean inputs, default to [0.5] for line contours
+                # or [0, 0.5, 1] for filled contours
+                if getattr(self, '_is_bool_input', False):
+                    if self.filled:
+                        levels_arg = [0, 0.5, 1]
+                    else:
+                        levels_arg = [0.5]
+                else:
+                    levels_arg = 7  # Default, hard-wired.
             else:
                 levels_arg = args[0]
         else:
@@ -1396,6 +1404,7 @@ class QuadContourSet(ContourSet):
             self._mins = args[0]._mins
             self._maxs = args[0]._maxs
             self._algorithm = args[0]._algorithm
+            self._is_bool_input = getattr(args[0], '_is_bool_input', False)
         else:
             import contourpy
 
@@ -1447,10 +1456,16 @@ class QuadContourSet(ContourSet):
             fn = 'contour'
         nargs = len(args)
         if nargs <= 2:
+            # Detect if input is boolean before converting to float64
+            z_input = np.asarray(args[0])
+            self._is_bool_input = z_input.dtype == np.bool_
             z = ma.asarray(args[0], dtype=np.float64)
             x, y = self._initialize_x_y(z)
             args = args[1:]
         elif nargs <= 4:
+            # Detect if input is boolean before converting to float64
+            z_input = np.asarray(args[2])
+            self._is_bool_input = z_input.dtype == np.bool_
             x, y, z = self._check_xyz(args[:3], kwargs)
             args = args[3:]
         else:

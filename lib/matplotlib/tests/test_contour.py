@@ -693,3 +693,40 @@ def test_contour_remove():
     assert ax.get_children() != orig_children
     cs.remove()
     assert ax.get_children() == orig_children
+
+
+def test_contour_bool_array():
+    # Test auto-detection of boolean arrays and default levels to [0.5]
+    # https://github.com/matplotlib/matplotlib/issues/24870
+    ii, jj = np.ogrid[:10, :10]
+    im_bool = (ii + jj) % 5 < 3
+    
+    fig, ax = plt.subplots()
+    
+    # Test 1: Boolean array with default levels should use [0.5]
+    cs_bool = ax.contour(im_bool)
+    assert len(cs_bool.levels) == 1
+    assert cs_bool.levels[0] == 0.5
+    
+    # Test 2: Boolean array with explicit levels should respect them
+    cs_bool_explicit = ax.contour(im_bool, levels=[0.3, 0.7])
+    assert len(cs_bool_explicit.levels) == 2
+    assert_array_almost_equal(cs_bool_explicit.levels, [0.3, 0.7])
+    
+    # Test 3: Float array should still use default 7 levels
+    im_float = im_bool.astype(float)
+    cs_float = ax.contour(im_float)
+    assert len(cs_float.levels) > 1
+    
+    # Test 4: Boolean array with x, y coordinates
+    x = np.arange(10)
+    y = np.arange(10)
+    cs_bool_xy = ax.contour(x, y, im_bool)
+    assert len(cs_bool_xy.levels) == 1
+    assert cs_bool_xy.levels[0] == 0.5
+    
+    # Test 5: contourf with boolean array
+    cs_bool_f = ax.contourf(im_bool)
+    # For filled contours, we need at least 2 levels, so default is [0, 0.5, 1]
+    assert len(cs_bool_f.levels) == 3
+    assert_array_almost_equal(cs_bool_f.levels, [0, 0.5, 1])
