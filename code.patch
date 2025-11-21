@@ -1,0 +1,96 @@
+diff --git a/lib/matplotlib/scale.py b/lib/matplotlib/scale.py
+index b482a664b7..a0f2eaf32d 100644
+--- a/lib/matplotlib/scale.py
++++ b/lib/matplotlib/scale.py
+@@ -425,8 +425,19 @@ class LogScale(ScaleBase):
+             minpos = 1e-300  # This value should rarely if ever
+                              # end up with a visible effect.
+ 
+-        return (minpos if vmin <= 0 else vmin,
+-                minpos if vmax <= 0 else vmax)
++        # Preserve the order of vmin and vmax to allow inverted axes
++        inverted = vmin > vmax
++        if inverted:
++            vmin, vmax = vmax, vmin
++        
++        vmin = minpos if vmin <= 0 else vmin
++        vmax = minpos if vmax <= 0 else vmax
++        
++        # Restore the original order if the axis was inverted
++        if inverted:
++            vmin, vmax = vmax, vmin
++        
++        return vmin, vmax
+ 
+ 
+ class FuncScaleLog(LogScale):
+@@ -700,8 +711,20 @@ class LogitScale(ScaleBase):
+         if not np.isfinite(minpos):
+             minpos = 1e-7    # This value should rarely if ever
+                              # end up with a visible effect.
+-        return (minpos if vmin <= 0 else vmin,
+-                1 - minpos if vmax >= 1 else vmax)
++        
++        # Preserve the order of vmin and vmax to allow inverted axes
++        inverted = vmin > vmax
++        if inverted:
++            vmin, vmax = vmax, vmin
++        
++        vmin = minpos if vmin <= 0 else vmin
++        vmax = 1 - minpos if vmax >= 1 else vmax
++        
++        # Restore the original order if the axis was inverted
++        if inverted:
++            vmin, vmax = vmax, vmin
++        
++        return vmin, vmax
+ 
+ 
+ _scale_mapping = {
+diff --git a/lib/matplotlib/ticker.py b/lib/matplotlib/ticker.py
+index 209a3f92ce..00014b5115 100644
+--- a/lib/matplotlib/ticker.py
++++ b/lib/matplotlib/ticker.py
+@@ -2379,7 +2379,9 @@ class LogLocator(Locator):
+         if not np.isfinite(vmin) or not np.isfinite(vmax):
+             return 1, 10  # initial range, no data plotted yet
+ 
+-        if vmin > vmax:
++        # Preserve the order of vmin and vmax to allow inverted axes
++        inverted = vmin > vmax
++        if inverted:
+             vmin, vmax = vmax, vmin
+         if vmax <= 0:
+             cbook._warn_external(
+@@ -2395,6 +2397,10 @@ class LogLocator(Locator):
+         if vmin == vmax:
+             vmin = _decade_less(vmin, self._base)
+             vmax = _decade_greater(vmax, self._base)
++        
++        # Restore the original order if the axis was inverted
++        if inverted:
++            vmin, vmax = vmax, vmin
+         return vmin, vmax
+ 
+ 
+@@ -2624,7 +2630,9 @@ class LogitLocator(Locator):
+         if not np.isfinite(vmin) or not np.isfinite(vmax):
+             return initial_range  # no data plotted yet
+ 
+-        if vmin > vmax:
++        # Preserve the order of vmin and vmax to allow inverted axes
++        inverted = vmin > vmax
++        if inverted:
+             vmin, vmax = vmax, vmin
+ 
+         # what to do if a window beyond ]0, 1[ is chosen
+@@ -2647,6 +2655,9 @@ class LogitLocator(Locator):
+         if vmin == vmax:
+             return 0.1 * vmin, 1 - 0.1 * vmin
+ 
++        # Restore the original order if the axis was inverted
++        if inverted:
++            vmin, vmax = vmax, vmin
+         return vmin, vmax
+ 
+ 

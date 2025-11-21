@@ -425,8 +425,19 @@ class LogScale(ScaleBase):
             minpos = 1e-300  # This value should rarely if ever
                              # end up with a visible effect.
 
-        return (minpos if vmin <= 0 else vmin,
-                minpos if vmax <= 0 else vmax)
+        # Preserve the order of vmin and vmax to allow inverted axes
+        inverted = vmin > vmax
+        if inverted:
+            vmin, vmax = vmax, vmin
+        
+        vmin = minpos if vmin <= 0 else vmin
+        vmax = minpos if vmax <= 0 else vmax
+        
+        # Restore the original order if the axis was inverted
+        if inverted:
+            vmin, vmax = vmax, vmin
+        
+        return vmin, vmax
 
 
 class FuncScaleLog(LogScale):
@@ -700,8 +711,20 @@ class LogitScale(ScaleBase):
         if not np.isfinite(minpos):
             minpos = 1e-7    # This value should rarely if ever
                              # end up with a visible effect.
-        return (minpos if vmin <= 0 else vmin,
-                1 - minpos if vmax >= 1 else vmax)
+        
+        # Preserve the order of vmin and vmax to allow inverted axes
+        inverted = vmin > vmax
+        if inverted:
+            vmin, vmax = vmax, vmin
+        
+        vmin = minpos if vmin <= 0 else vmin
+        vmax = 1 - minpos if vmax >= 1 else vmax
+        
+        # Restore the original order if the axis was inverted
+        if inverted:
+            vmin, vmax = vmax, vmin
+        
+        return vmin, vmax
 
 
 _scale_mapping = {
