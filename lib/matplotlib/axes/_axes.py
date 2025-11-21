@@ -6886,9 +6886,9 @@ such objects
             for patch_list in patches:
                 for patch in patch_list:
                     if orientation == 'vertical':
-                        patch.sticky_edges.y.append(0)
+                        patch.sticky_edges.y.append(bottom if np.isscalar(bottom) else np.min(bottom))
                     elif orientation == 'horizontal':
-                        patch.sticky_edges.x.append(0)
+                        patch.sticky_edges.x.append(bottom if np.isscalar(bottom) else np.min(bottom))
 
             # we return patches, so put it back in the expected order
             patches.reverse()
