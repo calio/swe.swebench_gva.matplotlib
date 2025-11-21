@@ -197,6 +197,56 @@ def test_antialiasing():
     # rendered.
 
 
+def test_text_antialiased_get_set():
+    # Test get_antialiased and set_antialiased methods
+    fig, ax = plt.subplots()
+    
+    # Test default behavior (should use rcParams)
+    text = ax.text(0.5, 0.5, "test")
+    assert text.get_antialiased() == mpl.rcParams['text.antialiased']
+    
+    # Test setting antialiased to True
+    text.set_antialiased(True)
+    assert text.get_antialiased() is True
+    
+    # Test setting antialiased to False
+    text.set_antialiased(False)
+    assert text.get_antialiased() is False
+    
+    # Test setting antialiased to None (should use rcParams)
+    text.set_antialiased(None)
+    assert text.get_antialiased() == mpl.rcParams['text.antialiased']
+    
+    # Test that stale flag is set when antialiased changes
+    text.set_antialiased(True)
+    text.stale = False
+    text.set_antialiased(False)
+    assert text.stale is True
+    
+    # Test that stale flag is not set when antialiased doesn't change
+    text.set_antialiased(False)
+    text.stale = False
+    text.set_antialiased(False)
+    assert text.stale is False
+
+
+def test_text_antialiased_annotation():
+    # Test that Annotation inherits antialiased methods from Text
+    fig, ax = plt.subplots()
+    
+    ann = ax.annotate("test", xy=(0.5, 0.5))
+    
+    # Test default behavior
+    assert ann.get_antialiased() == mpl.rcParams['text.antialiased']
+    
+    # Test setting antialiased
+    ann.set_antialiased(True)
+    assert ann.get_antialiased() is True
+    
+    ann.set_antialiased(False)
+    assert ann.get_antialiased() is False
+
+
 def test_afm_kerning():
     fn = mpl.font_manager.findfont("Helvetica", fontext="afm")
     with open(fn, 'rb') as fh:

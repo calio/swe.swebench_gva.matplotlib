@@ -1,0 +1,135 @@
+diff --git a/lib/matplotlib/backends/backend_agg.py b/lib/matplotlib/backends/backend_agg.py
+index 7d038a998f..22907b00d9 100644
+--- a/lib/matplotlib/backends/backend_agg.py
++++ b/lib/matplotlib/backends/backend_agg.py
+@@ -206,7 +206,7 @@ class RendererAgg(RendererBase):
+         # space) in the following call to draw_text_image).
+         font.set_text(s, 0, flags=get_hinting_flag())
+         font.draw_glyphs_to_bitmap(
+-            antialiased=mpl.rcParams['text.antialiased'])
++            antialiased=gc.get_antialiased())
+         d = font.get_descent() / 64.0
+         # The descent needs to be adjusted for the angle.
+         xo, yo = font.get_bitmap_offset()
+diff --git a/lib/matplotlib/backends/backend_cairo.py b/lib/matplotlib/backends/backend_cairo.py
+index 9ccadcdf1c..7f1888b4dd 100644
+--- a/lib/matplotlib/backends/backend_cairo.py
++++ b/lib/matplotlib/backends/backend_cairo.py
+@@ -205,7 +205,7 @@ class RendererCairo(RendererBase):
+             ctx.set_font_size(self.points_to_pixels(prop.get_size_in_points()))
+             opts = cairo.FontOptions()
+             opts.set_antialias(
+-                cairo.ANTIALIAS_DEFAULT if mpl.rcParams["text.antialiased"]
++                cairo.ANTIALIAS_DEFAULT if gc.get_antialiased()
+                 else cairo.ANTIALIAS_NONE)
+             ctx.set_font_options(opts)
+             if angle:
+diff --git a/lib/matplotlib/tests/test_text.py b/lib/matplotlib/tests/test_text.py
+index f86b9f111b..0fbae152db 100644
+--- a/lib/matplotlib/tests/test_text.py
++++ b/lib/matplotlib/tests/test_text.py
+@@ -197,6 +197,56 @@ def test_antialiasing():
+     # rendered.
+ 
+ 
++def test_text_antialiased_get_set():
++    # Test get_antialiased and set_antialiased methods
++    fig, ax = plt.subplots()
++    
++    # Test default behavior (should use rcParams)
++    text = ax.text(0.5, 0.5, "test")
++    assert text.get_antialiased() == mpl.rcParams['text.antialiased']
++    
++    # Test setting antialiased to True
++    text.set_antialiased(True)
++    assert text.get_antialiased() is True
++    
++    # Test setting antialiased to False
++    text.set_antialiased(False)
++    assert text.get_antialiased() is False
++    
++    # Test setting antialiased to None (should use rcParams)
++    text.set_antialiased(None)
++    assert text.get_antialiased() == mpl.rcParams['text.antialiased']
++    
++    # Test that stale flag is set when antialiased changes
++    text.set_antialiased(True)
++    text.stale = False
++    text.set_antialiased(False)
++    assert text.stale is True
++    
++    # Test that stale flag is not set when antialiased doesn't change
++    text.set_antialiased(False)
++    text.stale = False
++    text.set_antialiased(False)
++    assert text.stale is False
++
++
++def test_text_antialiased_annotation():
++    # Test that Annotation inherits antialiased methods from Text
++    fig, ax = plt.subplots()
++    
++    ann = ax.annotate("test", xy=(0.5, 0.5))
++    
++    # Test default behavior
++    assert ann.get_antialiased() == mpl.rcParams['text.antialiased']
++    
++    # Test setting antialiased
++    ann.set_antialiased(True)
++    assert ann.get_antialiased() is True
++    
++    ann.set_antialiased(False)
++    assert ann.get_antialiased() is False
++
++
+ def test_afm_kerning():
+     fn = mpl.font_manager.findfont("Helvetica", fontext="afm")
+     with open(fn, 'rb') as fh:
+diff --git a/lib/matplotlib/text.py b/lib/matplotlib/text.py
+index 4591316cf9..f8f8e4e39c 100644
+--- a/lib/matplotlib/text.py
++++ b/lib/matplotlib/text.py
+@@ -187,6 +187,7 @@ class Text(Artist):
+             linespacing = 1.2  # Maybe use rcParam later.
+         self.set_linespacing(linespacing)
+         self.set_rotation_mode(rotation_mode)
++        self._antialiased = None
+ 
+     def update(self, kwargs):
+         # docstring inherited
+@@ -736,6 +737,7 @@ class Text(Artist):
+             gc = renderer.new_gc()
+             gc.set_foreground(self.get_color())
+             gc.set_alpha(self.get_alpha())
++            gc.set_antialiased(self.get_antialiased())
+             gc.set_url(self._url)
+             self._set_gc_clip(gc)
+ 
+@@ -770,6 +772,27 @@ class Text(Artist):
+         renderer.close_group('text')
+         self.stale = False
+ 
++    def get_antialiased(self):
++        """Return whether antialiased rendering is used."""
++        if self._antialiased is None:
++            return mpl.rcParams['text.antialiased']
++        return self._antialiased
++
++    def set_antialiased(self, aa):
++        """
++        Set whether to use antialiased rendering.
++
++        Parameters
++        ----------
++        aa : bool or None
++            If None, use the value from rcParams['text.antialiased'].
++        """
++        if aa is None:
++            aa = mpl.rcParams['text.antialiased']
++        if self._antialiased != aa:
++            self.stale = True
++        self._antialiased = aa
++
+     def get_color(self):
+         """Return the color of the text."""
+         return self._color

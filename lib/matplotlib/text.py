@@ -187,6 +187,7 @@ class Text(Artist):
             linespacing = 1.2  # Maybe use rcParam later.
         self.set_linespacing(linespacing)
         self.set_rotation_mode(rotation_mode)
+        self._antialiased = None
 
     def update(self, kwargs):
         # docstring inherited
@@ -736,6 +737,7 @@ class Text(Artist):
             gc = renderer.new_gc()
             gc.set_foreground(self.get_color())
             gc.set_alpha(self.get_alpha())
+            gc.set_antialiased(self.get_antialiased())
             gc.set_url(self._url)
             self._set_gc_clip(gc)
 
@@ -769,6 +771,27 @@ class Text(Artist):
         gc.restore()
         renderer.close_group('text')
         self.stale = False
+
+    def get_antialiased(self):
+        """Return whether antialiased rendering is used."""
+        if self._antialiased is None:
+            return mpl.rcParams['text.antialiased']
+        return self._antialiased
+
+    def set_antialiased(self, aa):
+        """
+        Set whether to use antialiased rendering.
+
+        Parameters
+        ----------
+        aa : bool or None
+            If None, use the value from rcParams['text.antialiased'].
+        """
+        if aa is None:
+            aa = mpl.rcParams['text.antialiased']
+        if self._antialiased != aa:
+            self.stale = True
+        self._antialiased = aa
 
     def get_color(self):
         """Return the color of the text."""
