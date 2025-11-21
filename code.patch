@@ -1,0 +1,52 @@
+diff --git a/lib/matplotlib/category.py b/lib/matplotlib/category.py
+index c823b68fd9..7a7550fe0a 100644
+--- a/lib/matplotlib/category.py
++++ b/lib/matplotlib/category.py
+@@ -55,9 +55,10 @@ class StrCategoryConverter(units.ConversionInterface):
+         values = np.atleast_1d(np.array(value, dtype=object))
+         # pass through sequence of non binary numbers
+         with _api.suppress_matplotlib_deprecation_warning():
+-            is_numlike = all(units.ConversionInterface.is_numlike(v)
+-                             and not isinstance(v, (str, bytes))
+-                             for v in values)
++            is_numlike = (len(values) > 0 and
++                          all(units.ConversionInterface.is_numlike(v)
++                              and not isinstance(v, (str, bytes))
++                              for v in values))
+         if is_numlike:
+             _api.warn_deprecated(
+                 "3.5", message="Support for passing numbers through unit "
+diff --git a/lib/matplotlib/tests/test_category.py b/lib/matplotlib/tests/test_category.py
+index f0e424bd8e..945f9d4c26 100644
+--- a/lib/matplotlib/tests/test_category.py
++++ b/lib/matplotlib/tests/test_category.py
+@@ -112,6 +112,29 @@ class TestStrCategoryConverter:
+             actual = self.cc.convert(data, self.unit, self.ax)
+         np.testing.assert_allclose(actual, np.array([1., 2., 3.]))
+ 
++    def test_convert_empty_array(self):
++        # Empty data should not trigger deprecation warning
++        data = np.array([], dtype=float)
++        with pytest.warns(None) as record:
++            actual = self.cc.convert(data, self.unit, self.ax)
++        # Filter out any non-deprecation warnings
++        deprecation_warnings = [w for w in record
++                                if issubclass(w.category,
++                                              MatplotlibDeprecationWarning)]
++        assert len(deprecation_warnings) == 0
++        np.testing.assert_array_equal(actual, np.array([]))
++
++    def test_convert_empty_list(self):
++        # Empty list should not trigger deprecation warning
++        with pytest.warns(None) as record:
++            actual = self.cc.convert([], self.unit, self.ax)
++        # Filter out any non-deprecation warnings
++        deprecation_warnings = [w for w in record
++                                if issubclass(w.category,
++                                              MatplotlibDeprecationWarning)]
++        assert len(deprecation_warnings) == 0
++        np.testing.assert_array_equal(actual, np.array([]))
++
+     @pytest.mark.parametrize("fvals", fvalues, ids=fids)
+     def test_convert_fail(self, fvals):
+         with pytest.raises(TypeError):
