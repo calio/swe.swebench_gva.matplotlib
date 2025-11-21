@@ -1,0 +1,73 @@
+diff --git a/lib/matplotlib/contour.py b/lib/matplotlib/contour.py
+index 3f84250b64..6b13b14143 100644
+--- a/lib/matplotlib/contour.py
++++ b/lib/matplotlib/contour.py
+@@ -986,6 +986,18 @@ class ContourSet(ContourLabeler, mcoll.Collection):
+             self._transform = self._transform._as_mpl_transform(self.axes)
+         return self._transform
+ 
++    def set_paths(self, paths):
++        """
++        Set the paths for the contour.
++
++        Parameters
++        ----------
++        paths : list of `.Path`
++            The new paths for the contour.
++        """
++        self._paths = paths
++        self.stale = True
++
+     def __getstate__(self):
+         state = self.__dict__.copy()
+         # the C object _contour_generator cannot currently be pickled. This
+diff --git a/lib/matplotlib/contour.pyi b/lib/matplotlib/contour.pyi
+index c7179637a1..e0b6a23d68 100644
+--- a/lib/matplotlib/contour.pyi
++++ b/lib/matplotlib/contour.pyi
+@@ -151,6 +151,7 @@ class ContourSet(ContourLabeler, Collection):
+         clip_path: Patch | Path | TransformedPath | TransformedPatchPath | None = ...,
+         **kwargs
+     ) -> None: ...
++    def set_paths(self, paths: Iterable[Path]) -> None: ...
+     def legend_elements(
+         self, variable_name: str = ..., str_format: Callable[[float], str] = ...
+     ) -> tuple[list[Artist], list[str]]: ...
+diff --git a/lib/matplotlib/tests/test_contour.py b/lib/matplotlib/tests/test_contour.py
+index b6ddb2830a..ef15285e74 100644
+--- a/lib/matplotlib/tests/test_contour.py
++++ b/lib/matplotlib/tests/test_contour.py
+@@ -823,3 +823,33 @@ def test_deprecated_apis():
+         assert_array_equal(cs.tcolors, [c.get_edgecolor() for c in colls])
+     with pytest.warns(mpl.MatplotlibDeprecationWarning, match="tlinewidths"):
+         assert cs.tlinewidths == [c.get_linewidth() for c in colls]
++
++
++def test_set_paths():
++    """Test that set_paths works correctly for ContourSet."""
++    from matplotlib.path import Path
++    
++    # Create a simple contour
++    z = np.arange(16).reshape((4, 4))
++    fig, ax = plt.subplots()
++    cs = ax.contour(z)
++    
++    # Get the original paths
++    original_paths = cs.get_paths()
++    assert original_paths is not None
++    assert len(original_paths) > 0
++    
++    # Create new paths (transformed versions)
++    new_paths = [Path(p.vertices * 2) for p in original_paths]
++    
++    # Set the new paths
++    cs.set_paths(new_paths)
++    
++    # Verify the paths were set correctly
++    retrieved_paths = cs.get_paths()
++    assert len(retrieved_paths) == len(new_paths)
++    for retrieved, new in zip(retrieved_paths, new_paths):
++        assert_array_almost_equal(retrieved.vertices, new.vertices)
++    
++    # Verify that stale flag is set
++    assert cs.stale is True

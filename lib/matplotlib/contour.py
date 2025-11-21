@@ -986,6 +986,18 @@ class ContourSet(ContourLabeler, mcoll.Collection):
             self._transform = self._transform._as_mpl_transform(self.axes)
         return self._transform
 
+    def set_paths(self, paths):
+        """
+        Set the paths for the contour.
+
+        Parameters
+        ----------
+        paths : list of `.Path`
+            The new paths for the contour.
+        """
+        self._paths = paths
+        self.stale = True
+
     def __getstate__(self):
         state = self.__dict__.copy()
         # the C object _contour_generator cannot currently be pickled. This

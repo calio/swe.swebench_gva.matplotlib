@@ -823,3 +823,33 @@ def test_deprecated_apis():
         assert_array_equal(cs.tcolors, [c.get_edgecolor() for c in colls])
     with pytest.warns(mpl.MatplotlibDeprecationWarning, match="tlinewidths"):
         assert cs.tlinewidths == [c.get_linewidth() for c in colls]
+
+
+def test_set_paths():
+    """Test that set_paths works correctly for ContourSet."""
+    from matplotlib.path import Path
+    
+    # Create a simple contour
+    z = np.arange(16).reshape((4, 4))
+    fig, ax = plt.subplots()
+    cs = ax.contour(z)
+    
+    # Get the original paths
+    original_paths = cs.get_paths()
+    assert original_paths is not None
+    assert len(original_paths) > 0
+    
+    # Create new paths (transformed versions)
+    new_paths = [Path(p.vertices * 2) for p in original_paths]
+    
+    # Set the new paths
+    cs.set_paths(new_paths)
+    
+    # Verify the paths were set correctly
+    retrieved_paths = cs.get_paths()
+    assert len(retrieved_paths) == len(new_paths)
+    for retrieved, new in zip(retrieved_paths, new_paths):
+        assert_array_almost_equal(retrieved.vertices, new.vertices)
+    
+    # Verify that stale flag is set
+    assert cs.stale is True
