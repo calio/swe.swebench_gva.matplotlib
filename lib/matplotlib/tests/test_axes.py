@@ -7811,6 +7811,27 @@ def test_ytickcolor_is_not_yticklabelcolor():
         assert tick.label1.get_color() == 'blue'
 
 
+def test_offset_text_uses_labelcolor():
+    """Test that offset text uses labelcolor, not tick color."""
+    # Test X-axis offset text color
+    plt.rcParams['xtick.color'] = 'yellow'
+    plt.rcParams['xtick.labelcolor'] = 'blue'
+    fig, ax = plt.subplots()
+    ax.plot([1.01e9, 1.02e9, 1.03e9])
+    fig.canvas.draw()
+    assert ax.xaxis.offsetText.get_color() == 'blue'
+    plt.close(fig)
+
+    # Test Y-axis offset text color
+    plt.rcParams['ytick.color'] = 'yellow'
+    plt.rcParams['ytick.labelcolor'] = 'red'
+    fig, ax = plt.subplots()
+    ax.plot([1.01e9, 1.02e9, 1.03e9])
+    fig.canvas.draw()
+    assert ax.yaxis.offsetText.get_color() == 'red'
+    plt.close(fig)
+
+
 @pytest.mark.parametrize('size', [size for size in mfont_manager.font_scalings
                                   if size is not None] + [8, 10, 12])
 @mpl.style.context('default')
