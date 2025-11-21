@@ -1095,7 +1095,14 @@ def rc_context(rc=None, fname=None):
             rcParams.update(rc)
         yield
     finally:
-        dict.update(rcParams, orig)  # Revert to the original rcs.
+        # Revert to the original rcs.
+        updated_backend = dict.__getitem__(rcParams, 'backend')
+        dict.update(rcParams, orig)
+        # If the original backend was the auto sentinel, but it got resolved
+        # during the context, preserve the resolved value to avoid re-resolving
+        # it later (which would trigger close("all")).
+        if orig['backend'] is rcsetup._auto_backend_sentinel:
+            dict.__setitem__(rcParams, 'backend', updated_backend)
 
 
 def use(backend, *, force=True):
