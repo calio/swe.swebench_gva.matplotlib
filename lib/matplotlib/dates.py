@@ -798,7 +798,12 @@ class ConciseDateFormatter(ticker.Formatter):
         for level in range(5, -1, -1):
             if len(np.unique(tickdate[:, level])) > 1:
                 if level < 2:
-                    show_offset = False
+                    # Only suppress offset if year is constant
+                    # If year varies, we need to show it in the offset
+                    if level == 1 and len(np.unique(tickdate[:, 0])) > 1:
+                        show_offset = True
+                    else:
+                        show_offset = False
                 break
             elif level == 0:
                 # all tickdate are the same, so only micros might be different

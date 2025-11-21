@@ -635,6 +635,33 @@ def test_offset_changes():
     assert formatter.get_offset() == ''
 
 
+def test_concise_formatter_year_in_offset_when_year_changes():
+    """Test that year is shown in offset when year changes across ticks.
+    
+    This is a regression test for issue #22871 where the year was not shown
+    in the offset when plotting less than 12 months and the year changed
+    across ticks (e.g., Nov 2020 - Jan 2021).
+    """
+    # Test case 1: Nov 2020 - Jan 2021 (crosses year boundary)
+    d1 = datetime.datetime(2020, 11, 1)
+    d2 = datetime.datetime(2021, 1, 31)
+    
+    fig, ax = plt.subplots()
+    locator = mdates.AutoDateLocator()
+    formatter = mdates.ConciseDateFormatter(locator)
+    ax.xaxis.set_major_locator(locator)
+    ax.xaxis.set_major_formatter(formatter)
+    
+    ax.plot([d1, d2], [0, 0])
+    fig.canvas.draw()
+    
+    # The offset should show the year since it changes across ticks
+    assert formatter.get_offset() != '', \
+        "Year should be shown in offset when year changes across ticks"
+    assert '2020' in formatter.get_offset() or '2021' in formatter.get_offset(), \
+        "Offset should contain year information"
+
+
 @pytest.mark.parametrize('t_delta, expected', [
     (datetime.timedelta(weeks=52 * 200),
      range(1980, 2201, 20)),
