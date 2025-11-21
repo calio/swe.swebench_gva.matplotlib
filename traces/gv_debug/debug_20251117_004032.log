@@ -1,0 +1,445 @@
+2025-11-17 00:40:46,618 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:40:46,618 - gv_client_debug - DEBUG - Messages count: 3
+2025-11-17 00:40:46,618 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:40:49,987 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 3.37s
+2025-11-17 00:40:49,987 - gv_client_debug - INFO - Tokens - Input: 39, Output: 272, Cache Read: 13161, Cache Create: 3686
+2025-11-17 00:40:49,991 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:40:49,991 - gv_client_debug - DEBUG - Messages count: 5
+2025-11-17 00:40:49,991 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:40:52,494 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.50s
+2025-11-17 00:40:52,494 - gv_client_debug - INFO - Tokens - Input: 313, Output: 154, Cache Read: 16847, Cache Create: 37
+2025-11-17 00:40:52,507 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:40:52,507 - gv_client_debug - DEBUG - Messages count: 3
+2025-11-17 00:40:52,507 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:40:54,909 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.40s
+2025-11-17 00:40:54,910 - gv_client_debug - INFO - Tokens - Input: 40, Output: 188, Cache Read: 12275, Cache Create: 557
+2025-11-17 00:40:54,983 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:40:54,983 - gv_client_debug - DEBUG - Messages count: 6
+2025-11-17 00:40:54,983 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:40:57,006 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.02s
+2025-11-17 00:40:57,006 - gv_client_debug - INFO - Tokens - Input: 50, Output: 157, Cache Read: 12832, Cache Create: 555
+2025-11-17 00:40:57,079 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:40:57,079 - gv_client_debug - DEBUG - Messages count: 9
+2025-11-17 00:40:57,079 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:40:58,901 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 1.82s
+2025-11-17 00:40:58,901 - gv_client_debug - INFO - Tokens - Input: 180, Output: 110, Cache Read: 13387, Cache Create: 266
+2025-11-17 00:40:58,902 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:40:58,902 - gv_client_debug - DEBUG - Messages count: 11
+2025-11-17 00:40:58,902 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:01,255 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.35s
+2025-11-17 00:41:01,255 - gv_client_debug - INFO - Tokens - Input: 1341, Output: 126, Cache Read: 13653, Cache Create: 173
+2025-11-17 00:41:01,272 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:01,272 - gv_client_debug - DEBUG - Messages count: 13
+2025-11-17 00:41:01,272 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:02,995 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 1.72s
+2025-11-17 00:41:02,995 - gv_client_debug - INFO - Tokens - Input: 315, Output: 130, Cache Read: 13826, Cache Create: 1336
+2025-11-17 00:41:02,997 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:02,997 - gv_client_debug - DEBUG - Messages count: 15
+2025-11-17 00:41:02,997 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:04,943 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 1.95s
+2025-11-17 00:41:04,943 - gv_client_debug - INFO - Tokens - Input: 862, Output: 136, Cache Read: 15162, Cache Create: 310
+2025-11-17 00:41:04,959 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:04,959 - gv_client_debug - DEBUG - Messages count: 17
+2025-11-17 00:41:04,959 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:07,118 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.16s
+2025-11-17 00:41:07,118 - gv_client_debug - INFO - Tokens - Input: 200, Output: 117, Cache Read: 15472, Cache Create: 857
+2025-11-17 00:41:07,119 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:07,119 - gv_client_debug - DEBUG - Messages count: 19
+2025-11-17 00:41:07,119 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:09,553 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.43s
+2025-11-17 00:41:09,553 - gv_client_debug - INFO - Tokens - Input: 818, Output: 159, Cache Read: 16329, Cache Create: 195
+2025-11-17 00:41:09,619 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:09,619 - gv_client_debug - DEBUG - Messages count: 21
+2025-11-17 00:41:09,619 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:11,851 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.23s
+2025-11-17 00:41:11,851 - gv_client_debug - INFO - Tokens - Input: 616, Output: 148, Cache Read: 16524, Cache Create: 813
+2025-11-17 00:41:11,912 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:11,912 - gv_client_debug - DEBUG - Messages count: 23
+2025-11-17 00:41:11,912 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:14,365 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.45s
+2025-11-17 00:41:14,365 - gv_client_debug - INFO - Tokens - Input: 941, Output: 127, Cache Read: 17337, Cache Create: 611
+2025-11-17 00:41:14,491 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:14,491 - gv_client_debug - DEBUG - Messages count: 25
+2025-11-17 00:41:14,491 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:16,902 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.41s
+2025-11-17 00:41:16,902 - gv_client_debug - INFO - Tokens - Input: 761, Output: 114, Cache Read: 17948, Cache Create: 936
+2025-11-17 00:41:16,929 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:16,929 - gv_client_debug - DEBUG - Messages count: 27
+2025-11-17 00:41:16,929 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:19,419 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.49s
+2025-11-17 00:41:19,419 - gv_client_debug - INFO - Tokens - Input: 646, Output: 158, Cache Read: 18884, Cache Create: 756
+2025-11-17 00:41:20,047 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:20,047 - gv_client_debug - DEBUG - Messages count: 29
+2025-11-17 00:41:20,047 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:23,474 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 3.43s
+2025-11-17 00:41:23,474 - gv_client_debug - INFO - Tokens - Input: 1396, Output: 135, Cache Read: 19640, Cache Create: 641
+2025-11-17 00:41:23,651 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:23,651 - gv_client_debug - DEBUG - Messages count: 31
+2025-11-17 00:41:23,651 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:26,239 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.59s
+2025-11-17 00:41:26,239 - gv_client_debug - INFO - Tokens - Input: 1033, Output: 116, Cache Read: 20281, Cache Create: 1391
+2025-11-17 00:41:29,087 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:29,087 - gv_client_debug - DEBUG - Messages count: 33
+2025-11-17 00:41:29,087 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:32,194 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 3.11s
+2025-11-17 00:41:32,194 - gv_client_debug - INFO - Tokens - Input: 2882, Output: 125, Cache Read: 21672, Cache Create: 1028
+2025-11-17 00:41:32,665 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:32,665 - gv_client_debug - DEBUG - Messages count: 35
+2025-11-17 00:41:32,665 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:35,045 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.38s
+2025-11-17 00:41:35,045 - gv_client_debug - INFO - Tokens - Input: 162, Output: 152, Cache Read: 22700, Cache Create: 2877
+2025-11-17 00:41:35,435 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:35,435 - gv_client_debug - DEBUG - Messages count: 37
+2025-11-17 00:41:35,435 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:38,108 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.67s
+2025-11-17 00:41:38,108 - gv_client_debug - INFO - Tokens - Input: 437, Output: 151, Cache Read: 25577, Cache Create: 157
+2025-11-17 00:41:38,140 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:38,140 - gv_client_debug - DEBUG - Messages count: 39
+2025-11-17 00:41:38,140 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:40,678 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.54s
+2025-11-17 00:41:40,678 - gv_client_debug - INFO - Tokens - Input: 283, Output: 118, Cache Read: 25734, Cache Create: 432
+2025-11-17 00:41:40,739 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:40,739 - gv_client_debug - DEBUG - Messages count: 41
+2025-11-17 00:41:40,739 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:43,444 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.70s
+2025-11-17 00:41:43,464 - gv_client_debug - INFO - Tokens - Input: 252, Output: 154, Cache Read: 26166, Cache Create: 278
+2025-11-17 00:41:43,927 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:43,927 - gv_client_debug - DEBUG - Messages count: 43
+2025-11-17 00:41:43,927 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:45,914 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 1.99s
+2025-11-17 00:41:45,914 - gv_client_debug - INFO - Tokens - Input: 174, Output: 118, Cache Read: 26444, Cache Create: 247
+2025-11-17 00:41:45,935 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:45,935 - gv_client_debug - DEBUG - Messages count: 45
+2025-11-17 00:41:45,935 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:48,224 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.29s
+2025-11-17 00:41:48,224 - gv_client_debug - INFO - Tokens - Input: 160, Output: 134, Cache Read: 26691, Cache Create: 169
+2025-11-17 00:41:49,422 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:49,422 - gv_client_debug - DEBUG - Messages count: 47
+2025-11-17 00:41:49,422 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:51,435 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.00s
+2025-11-17 00:41:51,435 - gv_client_debug - INFO - Tokens - Input: 169, Output: 114, Cache Read: 26860, Cache Create: 155
+2025-11-17 00:41:51,436 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:51,436 - gv_client_debug - DEBUG - Messages count: 49
+2025-11-17 00:41:51,436 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:55,520 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 4.08s
+2025-11-17 00:41:55,520 - gv_client_debug - INFO - Tokens - Input: 247, Output: 149, Cache Read: 27015, Cache Create: 164
+2025-11-17 00:41:55,528 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:55,528 - gv_client_debug - DEBUG - Messages count: 51
+2025-11-17 00:41:55,528 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:41:57,563 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.03s
+2025-11-17 00:41:57,563 - gv_client_debug - INFO - Tokens - Input: 182, Output: 113, Cache Read: 27179, Cache Create: 243
+2025-11-17 00:41:57,563 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:41:57,563 - gv_client_debug - DEBUG - Messages count: 53
+2025-11-17 00:41:57,563 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:42:00,107 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.54s
+2025-11-17 00:42:00,107 - gv_client_debug - INFO - Tokens - Input: 316, Output: 142, Cache Read: 27422, Cache Create: 178
+2025-11-17 00:42:00,109 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:00,109 - gv_client_debug - DEBUG - Messages count: 55
+2025-11-17 00:42:00,109 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:42:02,784 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.67s
+2025-11-17 00:42:02,785 - gv_client_debug - INFO - Tokens - Input: 598, Output: 213, Cache Read: 27600, Cache Create: 312
+2025-11-17 00:42:02,786 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:02,786 - gv_client_debug - DEBUG - Messages count: 57
+2025-11-17 00:42:02,786 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:42:05,816 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 3.03s
+2025-11-17 00:42:05,816 - gv_client_debug - INFO - Tokens - Input: 908, Output: 191, Cache Read: 27912, Cache Create: 594
+2025-11-17 00:42:06,032 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:06,032 - gv_client_debug - DEBUG - Messages count: 59
+2025-11-17 00:42:06,032 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:42:08,692 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.66s
+2025-11-17 00:42:08,692 - gv_client_debug - INFO - Tokens - Input: 2568, Output: 137, Cache Read: 28506, Cache Create: 904
+2025-11-17 00:42:08,717 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:08,717 - gv_client_debug - DEBUG - Messages count: 61
+2025-11-17 00:42:08,717 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:42:10,890 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.17s
+2025-11-17 00:42:10,890 - gv_client_debug - INFO - Tokens - Input: 394, Output: 127, Cache Read: 29410, Cache Create: 2564
+2025-11-17 00:42:10,913 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:10,913 - gv_client_debug - DEBUG - Messages count: 63
+2025-11-17 00:42:10,913 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:42:13,958 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 3.04s
+2025-11-17 00:42:13,958 - gv_client_debug - INFO - Tokens - Input: 2597, Output: 160, Cache Read: 31974, Cache Create: 390
+2025-11-17 00:42:13,981 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:13,981 - gv_client_debug - DEBUG - Messages count: 65
+2025-11-17 00:42:13,981 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:42:16,109 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.13s
+2025-11-17 00:42:16,109 - gv_client_debug - INFO - Tokens - Input: 216, Output: 133, Cache Read: 32364, Cache Create: 2593
+2025-11-17 00:42:16,119 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:16,119 - gv_client_debug - DEBUG - Messages count: 67
+2025-11-17 00:42:16,119 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:42:18,247 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.13s
+2025-11-17 00:42:18,247 - gv_client_debug - INFO - Tokens - Input: 162, Output: 118, Cache Read: 34957, Cache Create: 212
+2025-11-17 00:42:18,248 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:18,248 - gv_client_debug - DEBUG - Messages count: 69
+2025-11-17 00:42:18,248 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:42:20,919 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.67s
+2025-11-17 00:42:20,919 - gv_client_debug - INFO - Tokens - Input: 486, Output: 139, Cache Read: 35169, Cache Create: 158
+2025-11-17 00:42:20,941 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:20,942 - gv_client_debug - DEBUG - Messages count: 71
+2025-11-17 00:42:20,942 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:42:23,603 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.66s
+2025-11-17 00:42:23,603 - gv_client_debug - INFO - Tokens - Input: 465, Output: 152, Cache Read: 35327, Cache Create: 482
+2025-11-17 00:42:23,624 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:23,624 - gv_client_debug - DEBUG - Messages count: 73
+2025-11-17 00:42:23,624 - gv_client_debug - DEBUG - Tools count: 17
+2025-11-17 00:42:38,330 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 14.70s
+2025-11-17 00:42:38,330 - gv_client_debug - INFO - Tokens - Input: 315, Output: 1516, Cache Read: 35809, Cache Create: 461
+2025-11-17 00:42:38,333 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:38,333 - gv_client_debug - DEBUG - Messages count: 7
+2025-11-17 00:42:38,333 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:42:41,559 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 3.22s
+2025-11-17 00:42:41,559 - gv_client_debug - INFO - Tokens - Input: 1684, Output: 215, Cache Read: 16884, Cache Create: 308
+2025-11-17 00:42:42,110 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:42,110 - gv_client_debug - DEBUG - Messages count: 9
+2025-11-17 00:42:42,110 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:42:44,781 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.67s
+2025-11-17 00:42:44,781 - gv_client_debug - INFO - Tokens - Input: 785, Output: 251, Cache Read: 17192, Cache Create: 1679
+2025-11-17 00:42:44,944 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:44,944 - gv_client_debug - DEBUG - Messages count: 11
+2025-11-17 00:42:44,944 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:42:47,207 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.26s
+2025-11-17 00:42:47,207 - gv_client_debug - INFO - Tokens - Input: 483, Output: 145, Cache Read: 18871, Cache Create: 780
+2025-11-17 00:42:47,443 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:47,443 - gv_client_debug - DEBUG - Messages count: 13
+2025-11-17 00:42:47,443 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:42:50,416 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.97s
+2025-11-17 00:42:50,416 - gv_client_debug - INFO - Tokens - Input: 1588, Output: 131, Cache Read: 19651, Cache Create: 478
+2025-11-17 00:42:50,420 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:50,420 - gv_client_debug - DEBUG - Messages count: 15
+2025-11-17 00:42:50,420 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:42:52,240 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 1.82s
+2025-11-17 00:42:52,240 - gv_client_debug - INFO - Tokens - Input: 588, Output: 133, Cache Read: 20129, Cache Create: 1583
+2025-11-17 00:42:52,244 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:52,244 - gv_client_debug - DEBUG - Messages count: 18
+2025-11-17 00:42:52,244 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:42:55,501 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 3.26s
+2025-11-17 00:42:55,501 - gv_client_debug - INFO - Tokens - Input: 228, Output: 215, Cache Read: 21712, Cache Create: 1118
+2025-11-17 00:42:55,504 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:55,504 - gv_client_debug - DEBUG - Messages count: 20
+2025-11-17 00:42:55,504 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:42:57,669 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.16s
+2025-11-17 00:42:57,669 - gv_client_debug - INFO - Tokens - Input: 313, Output: 133, Cache Read: 22830, Cache Create: 226
+2025-11-17 00:42:57,673 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:42:57,673 - gv_client_debug - DEBUG - Messages count: 22
+2025-11-17 00:42:57,673 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:43:00,006 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.33s
+2025-11-17 00:43:00,006 - gv_client_debug - INFO - Tokens - Input: 756, Output: 147, Cache Read: 23056, Cache Create: 308
+2025-11-17 00:43:00,082 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:43:00,082 - gv_client_debug - DEBUG - Messages count: 24
+2025-11-17 00:43:00,082 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:43:02,004 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 1.92s
+2025-11-17 00:43:02,004 - gv_client_debug - INFO - Tokens - Input: 592, Output: 130, Cache Read: 23364, Cache Create: 752
+2025-11-17 00:43:02,007 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:43:02,007 - gv_client_debug - DEBUG - Messages count: 27
+2025-11-17 00:43:02,007 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:43:04,032 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.02s
+2025-11-17 00:43:04,032 - gv_client_debug - INFO - Tokens - Input: 226, Output: 149, Cache Read: 24116, Cache Create: 847
+2025-11-17 00:43:04,035 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:43:04,035 - gv_client_debug - DEBUG - Messages count: 29
+2025-11-17 00:43:04,035 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:43:07,797 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 3.76s
+2025-11-17 00:43:07,797 - gv_client_debug - INFO - Tokens - Input: 306, Output: 261, Cache Read: 24963, Cache Create: 226
+2025-11-17 00:43:07,800 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:43:07,800 - gv_client_debug - DEBUG - Messages count: 31
+2025-11-17 00:43:07,800 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:43:09,739 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 1.94s
+2025-11-17 00:43:09,739 - gv_client_debug - INFO - Tokens - Input: 360, Output: 139, Cache Read: 25189, Cache Create: 303
+2025-11-17 00:43:09,744 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:43:09,744 - gv_client_debug - DEBUG - Messages count: 34
+2025-11-17 00:43:09,744 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:43:13,905 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 4.16s
+2025-11-17 00:43:13,905 - gv_client_debug - INFO - Tokens - Input: 225, Output: 131, Cache Read: 25492, Cache Create: 728
+2025-11-17 00:43:13,908 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:43:13,908 - gv_client_debug - DEBUG - Messages count: 37
+2025-11-17 00:43:13,908 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:43:15,758 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 1.85s
+2025-11-17 00:43:15,758 - gv_client_debug - INFO - Tokens - Input: 224, Output: 124, Cache Read: 26220, Cache Create: 643
+2025-11-17 00:43:15,771 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:43:15,771 - gv_client_debug - DEBUG - Messages count: 39
+2025-11-17 00:43:15,771 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:43:19,456 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 3.68s
+2025-11-17 00:43:19,456 - gv_client_debug - INFO - Tokens - Input: 310, Output: 305, Cache Read: 26863, Cache Create: 226
+2025-11-17 00:43:19,460 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:43:19,460 - gv_client_debug - DEBUG - Messages count: 41
+2025-11-17 00:43:19,460 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:43:22,504 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 3.04s
+2025-11-17 00:43:22,504 - gv_client_debug - INFO - Tokens - Input: 402, Output: 290, Cache Read: 27089, Cache Create: 309
+2025-11-17 00:43:22,508 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:43:22,508 - gv_client_debug - DEBUG - Messages count: 43
+2025-11-17 00:43:22,508 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:43:47,477 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 24.97s
+2025-11-17 00:43:47,477 - gv_client_debug - INFO - Tokens - Input: 317, Output: 138, Cache Read: 27398, Cache Create: 401
+2025-11-17 00:43:47,482 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:43:47,482 - gv_client_debug - DEBUG - Messages count: 46
+2025-11-17 00:43:47,482 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:43:51,238 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 3.76s
+2025-11-17 00:43:51,239 - gv_client_debug - INFO - Tokens - Input: 223, Output: 401, Cache Read: 27799, Cache Create: 744
+2025-11-17 00:43:51,242 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:43:51,242 - gv_client_debug - DEBUG - Messages count: 48
+2025-11-17 00:43:51,242 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:43:53,680 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.44s
+2025-11-17 00:43:53,680 - gv_client_debug - INFO - Tokens - Input: 424, Output: 134, Cache Read: 28543, Cache Create: 226
+2025-11-17 00:43:53,684 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:43:53,684 - gv_client_debug - DEBUG - Messages count: 50
+2025-11-17 00:43:53,684 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:43:57,642 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 3.96s
+2025-11-17 00:43:57,642 - gv_client_debug - INFO - Tokens - Input: 545, Output: 486, Cache Read: 28769, Cache Create: 424
+2025-11-17 00:43:57,646 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:43:57,646 - gv_client_debug - DEBUG - Messages count: 52
+2025-11-17 00:43:57,646 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:43:59,675 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.03s
+2025-11-17 00:43:59,676 - gv_client_debug - INFO - Tokens - Input: 512, Output: 129, Cache Read: 29193, Cache Create: 545
+2025-11-17 00:43:59,679 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:43:59,679 - gv_client_debug - DEBUG - Messages count: 54
+2025-11-17 00:43:59,679 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:02,139 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.46s
+2025-11-17 00:44:02,139 - gv_client_debug - INFO - Tokens - Input: 403, Output: 143, Cache Read: 29738, Cache Create: 512
+2025-11-17 00:44:02,152 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:02,152 - gv_client_debug - DEBUG - Messages count: 56
+2025-11-17 00:44:02,152 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:04,655 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.50s
+2025-11-17 00:44:04,656 - gv_client_debug - INFO - Tokens - Input: 200, Output: 116, Cache Read: 30250, Cache Create: 403
+2025-11-17 00:44:04,659 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:04,659 - gv_client_debug - DEBUG - Messages count: 59
+2025-11-17 00:44:04,659 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:07,890 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 3.23s
+2025-11-17 00:44:07,890 - gv_client_debug - INFO - Tokens - Input: 223, Output: 301, Cache Read: 30653, Cache Create: 504
+2025-11-17 00:44:07,894 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:07,894 - gv_client_debug - DEBUG - Messages count: 61
+2025-11-17 00:44:07,894 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:10,080 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.19s
+2025-11-17 00:44:10,080 - gv_client_debug - INFO - Tokens - Input: 324, Output: 118, Cache Read: 31157, Cache Create: 226
+2025-11-17 00:44:10,117 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:10,117 - gv_client_debug - DEBUG - Messages count: 63
+2025-11-17 00:44:10,117 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:12,513 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.40s
+2025-11-17 00:44:12,513 - gv_client_debug - INFO - Tokens - Input: 1082, Output: 151, Cache Read: 31383, Cache Create: 324
+2025-11-17 00:44:12,580 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:12,580 - gv_client_debug - DEBUG - Messages count: 65
+2025-11-17 00:44:12,580 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:14,372 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 1.79s
+2025-11-17 00:44:14,373 - gv_client_debug - INFO - Tokens - Input: 222, Output: 137, Cache Read: 31707, Cache Create: 1082
+2025-11-17 00:44:14,386 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:14,386 - gv_client_debug - DEBUG - Messages count: 67
+2025-11-17 00:44:14,386 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:16,225 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 1.84s
+2025-11-17 00:44:16,225 - gv_client_debug - INFO - Tokens - Input: 162, Output: 126, Cache Read: 32789, Cache Create: 222
+2025-11-17 00:44:16,229 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:16,229 - gv_client_debug - DEBUG - Messages count: 69
+2025-11-17 00:44:16,229 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:18,127 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 1.90s
+2025-11-17 00:44:18,127 - gv_client_debug - INFO - Tokens - Input: 368, Output: 128, Cache Read: 33011, Cache Create: 162
+2025-11-17 00:44:18,131 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:18,131 - gv_client_debug - DEBUG - Messages count: 72
+2025-11-17 00:44:18,131 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:21,017 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.89s
+2025-11-17 00:44:21,018 - gv_client_debug - INFO - Tokens - Input: 223, Output: 140, Cache Read: 33173, Cache Create: 860
+2025-11-17 00:44:21,021 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:21,021 - gv_client_debug - DEBUG - Messages count: 75
+2025-11-17 00:44:21,021 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:25,222 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 4.20s
+2025-11-17 00:44:25,222 - gv_client_debug - INFO - Tokens - Input: 223, Output: 558, Cache Read: 34033, Cache Create: 530
+2025-11-17 00:44:25,226 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:25,226 - gv_client_debug - DEBUG - Messages count: 77
+2025-11-17 00:44:25,226 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:28,221 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.99s
+2025-11-17 00:44:28,221 - gv_client_debug - INFO - Tokens - Input: 582, Output: 210, Cache Read: 34563, Cache Create: 226
+2025-11-17 00:44:28,227 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:28,227 - gv_client_debug - DEBUG - Messages count: 79
+2025-11-17 00:44:28,227 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:34,151 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 5.92s
+2025-11-17 00:44:34,151 - gv_client_debug - INFO - Tokens - Input: 306, Output: 957, Cache Read: 34789, Cache Create: 582
+2025-11-17 00:44:34,157 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:34,157 - gv_client_debug - DEBUG - Messages count: 81
+2025-11-17 00:44:34,157 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:36,397 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.24s
+2025-11-17 00:44:36,397 - gv_client_debug - INFO - Tokens - Input: 982, Output: 112, Cache Read: 35371, Cache Create: 306
+2025-11-17 00:44:36,563 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:36,563 - gv_client_debug - DEBUG - Messages count: 83
+2025-11-17 00:44:36,563 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:38,750 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.19s
+2025-11-17 00:44:38,750 - gv_client_debug - INFO - Tokens - Input: 364, Output: 133, Cache Read: 35677, Cache Create: 983
+2025-11-17 00:44:38,763 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:38,763 - gv_client_debug - DEBUG - Messages count: 85
+2025-11-17 00:44:38,763 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:41,669 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.91s
+2025-11-17 00:44:41,669 - gv_client_debug - INFO - Tokens - Input: 305, Output: 144, Cache Read: 36660, Cache Create: 365
+2025-11-17 00:44:46,150 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:46,150 - gv_client_debug - DEBUG - Messages count: 87
+2025-11-17 00:44:46,150 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:48,427 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.28s
+2025-11-17 00:44:48,427 - gv_client_debug - INFO - Tokens - Input: 665, Output: 148, Cache Read: 37025, Cache Create: 306
+2025-11-17 00:44:48,581 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:48,581 - gv_client_debug - DEBUG - Messages count: 89
+2025-11-17 00:44:48,581 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:50,806 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.22s
+2025-11-17 00:44:50,806 - gv_client_debug - INFO - Tokens - Input: 1616, Output: 118, Cache Read: 37331, Cache Create: 666
+2025-11-17 00:44:51,528 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:51,528 - gv_client_debug - DEBUG - Messages count: 91
+2025-11-17 00:44:51,528 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:54,623 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 3.09s
+2025-11-17 00:44:54,623 - gv_client_debug - INFO - Tokens - Input: 185, Output: 146, Cache Read: 37997, Cache Create: 1617
+2025-11-17 00:44:54,650 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:54,650 - gv_client_debug - DEBUG - Messages count: 94
+2025-11-17 00:44:54,650 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:57,213 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.56s
+2025-11-17 00:44:57,213 - gv_client_debug - INFO - Tokens - Input: 222, Output: 139, Cache Read: 39614, Cache Create: 543
+2025-11-17 00:44:57,216 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:57,216 - gv_client_debug - DEBUG - Messages count: 96
+2025-11-17 00:44:57,216 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:44:59,428 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.21s
+2025-11-17 00:44:59,428 - gv_client_debug - INFO - Tokens - Input: 425, Output: 126, Cache Read: 40157, Cache Create: 226
+2025-11-17 00:44:59,431 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:44:59,432 - gv_client_debug - DEBUG - Messages count: 98
+2025-11-17 00:44:59,432 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:45:01,560 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.13s
+2025-11-17 00:45:01,560 - gv_client_debug - INFO - Tokens - Input: 500, Output: 126, Cache Read: 40383, Cache Create: 427
+2025-11-17 00:45:01,564 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:45:01,564 - gv_client_debug - DEBUG - Messages count: 101
+2025-11-17 00:45:01,564 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:45:04,032 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.47s
+2025-11-17 00:45:04,032 - gv_client_debug - INFO - Tokens - Input: 221, Output: 138, Cache Read: 40810, Cache Create: 877
+2025-11-17 00:45:04,037 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:45:04,037 - gv_client_debug - DEBUG - Messages count: 103
+2025-11-17 00:45:04,037 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:45:07,099 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 3.06s
+2025-11-17 00:45:07,099 - gv_client_debug - INFO - Tokens - Input: 589, Output: 119, Cache Read: 41687, Cache Create: 226
+2025-11-17 00:45:07,147 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:45:07,147 - gv_client_debug - DEBUG - Messages count: 105
+2025-11-17 00:45:07,147 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:45:09,165 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.02s
+2025-11-17 00:45:09,165 - gv_client_debug - INFO - Tokens - Input: 277, Output: 126, Cache Read: 41913, Cache Create: 591
+2025-11-17 00:45:09,192 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:45:09,192 - gv_client_debug - DEBUG - Messages count: 107
+2025-11-17 00:45:09,192 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:45:12,138 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.95s
+2025-11-17 00:45:12,138 - gv_client_debug - INFO - Tokens - Input: 1461, Output: 204, Cache Read: 42504, Cache Create: 279
+2025-11-17 00:45:12,141 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:45:12,141 - gv_client_debug - DEBUG - Messages count: 109
+2025-11-17 00:45:12,141 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:45:17,033 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 4.89s
+2025-11-17 00:45:17,033 - gv_client_debug - INFO - Tokens - Input: 296, Output: 352, Cache Read: 42783, Cache Create: 1463
+2025-11-17 00:45:17,042 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:45:17,042 - gv_client_debug - DEBUG - Messages count: 111
+2025-11-17 00:45:17,042 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:45:19,917 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.87s
+2025-11-17 00:45:19,917 - gv_client_debug - INFO - Tokens - Input: 417, Output: 303, Cache Read: 44246, Cache Create: 298
+2025-11-17 00:45:19,996 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:45:19,997 - gv_client_debug - DEBUG - Messages count: 113
+2025-11-17 00:45:19,997 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:45:22,848 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.85s
+2025-11-17 00:45:22,848 - gv_client_debug - INFO - Tokens - Input: 470, Output: 127, Cache Read: 44544, Cache Create: 419
+2025-11-17 00:45:22,898 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:45:22,898 - gv_client_debug - DEBUG - Messages count: 115
+2025-11-17 00:45:22,898 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:45:25,477 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.58s
+2025-11-17 00:45:25,477 - gv_client_debug - INFO - Tokens - Input: 243, Output: 299, Cache Read: 44963, Cache Create: 472
+2025-11-17 00:45:25,516 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:45:25,516 - gv_client_debug - DEBUG - Messages count: 117
+2025-11-17 00:45:25,516 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:45:27,775 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 2.26s
+2025-11-17 00:45:27,775 - gv_client_debug - INFO - Tokens - Input: 361, Output: 110, Cache Read: 45435, Cache Create: 245
+2025-11-17 00:45:27,797 - gv_client_debug - INFO - REQUEST [claude]: claude-haiku-4-5-20251001
+2025-11-17 00:45:27,797 - gv_client_debug - DEBUG - Messages count: 119
+2025-11-17 00:45:27,798 - gv_client_debug - DEBUG - Tools count: 18
+2025-11-17 00:45:34,214 - gv_client_debug - INFO - RESPONSE [SUCCESS]: 6.42s
+2025-11-17 00:45:34,214 - gv_client_debug - INFO - Tokens - Input: 243, Output: 621, Cache Read: 45680, Cache Create: 363
