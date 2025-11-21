@@ -1,0 +1,56 @@
+diff --git a/lib/matplotlib/stackplot.py b/lib/matplotlib/stackplot.py
+index c580043eeb..9bac76c97f 100644
+--- a/lib/matplotlib/stackplot.py
++++ b/lib/matplotlib/stackplot.py
+@@ -9,6 +9,7 @@ https://stackoverflow.com/q/2225995/
+ import numpy as np
+ 
+ from matplotlib import _api
++from matplotlib.colors import to_hex
+ 
+ __all__ = ['stackplot']
+ 
+@@ -70,7 +71,11 @@ def stackplot(axes, x, *args,
+ 
+     labels = iter(labels)
+     if colors is not None:
+-        axes.set_prop_cycle(color=colors)
++        # Resolve cycle references (e.g., 'C0', 'C1') to actual colors
++        # before passing to set_prop_cycle, since set_prop_cycle validates
++        # and rejects cycle references to prevent infinite loops.
++        resolved_colors = [to_hex(c) for c in colors]
++        axes.set_prop_cycle(color=resolved_colors)
+ 
+     # Assume data passed has not been 'stacked', so stack it here.
+     # We'll need a float buffer for the upcoming calculations.
+diff --git a/lib/matplotlib/tests/test_axes.py b/lib/matplotlib/tests/test_axes.py
+index 0d7d360ff5..33888f5b59 100644
+--- a/lib/matplotlib/tests/test_axes.py
++++ b/lib/matplotlib/tests/test_axes.py
+@@ -2892,6 +2892,26 @@ def test_stackplot_baseline():
+     axs[1, 1].stackplot(range(100), d.T, baseline='weighted_wiggle')
+ 
+ 
++def test_stackplot_with_cycle_references():
++    """Test that stackplot works with cycle references like 'C0', 'C1', etc."""
++    fig, ax = plt.subplots()
++    x = np.linspace(0, 10, 10)
++    y1 = 1.0 * x
++    y2 = 2.0 * x + 1
++    y3 = 3.0 * x + 2
++    
++    # Test with cycle references
++    ax.stackplot(x, y1, y2, y3, colors=['C0', 'C1', 'C2'])
++    
++    # Test with mixed cycle references and regular colors
++    fig, ax = plt.subplots()
++    ax.stackplot(x, y1, y2, y3, colors=['C0', 'red', 'C2'])
++    
++    # Test with hex colors (should still work)
++    fig, ax = plt.subplots()
++    ax.stackplot(x, y1, y2, y3, colors=['#FF0000', '#00FF00', '#0000FF'])
++
++
+ def _bxp_test_helper(
+         stats_kwargs={}, transform_stats=lambda s: s, bxp_kwargs={}):
+     np.random.seed(937)

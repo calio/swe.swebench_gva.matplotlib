@@ -2892,6 +2892,26 @@ def test_stackplot_baseline():
     axs[1, 1].stackplot(range(100), d.T, baseline='weighted_wiggle')
 
 
+def test_stackplot_with_cycle_references():
+    """Test that stackplot works with cycle references like 'C0', 'C1', etc."""
+    fig, ax = plt.subplots()
+    x = np.linspace(0, 10, 10)
+    y1 = 1.0 * x
+    y2 = 2.0 * x + 1
+    y3 = 3.0 * x + 2
+    
+    # Test with cycle references
+    ax.stackplot(x, y1, y2, y3, colors=['C0', 'C1', 'C2'])
+    
+    # Test with mixed cycle references and regular colors
+    fig, ax = plt.subplots()
+    ax.stackplot(x, y1, y2, y3, colors=['C0', 'red', 'C2'])
+    
+    # Test with hex colors (should still work)
+    fig, ax = plt.subplots()
+    ax.stackplot(x, y1, y2, y3, colors=['#FF0000', '#00FF00', '#0000FF'])
+
+
 def _bxp_test_helper(
         stats_kwargs={}, transform_stats=lambda s: s, bxp_kwargs={}):
     np.random.seed(937)

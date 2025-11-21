@@ -9,6 +9,7 @@ https://stackoverflow.com/q/2225995/
 import numpy as np
 
 from matplotlib import _api
+from matplotlib.colors import to_hex
 
 __all__ = ['stackplot']
 
@@ -70,7 +71,11 @@ def stackplot(axes, x, *args,
 
     labels = iter(labels)
     if colors is not None:
-        axes.set_prop_cycle(color=colors)
+        # Resolve cycle references (e.g., 'C0', 'C1') to actual colors
+        # before passing to set_prop_cycle, since set_prop_cycle validates
+        # and rejects cycle references to prevent infinite loops.
+        resolved_colors = [to_hex(c) for c in colors]
+        axes.set_prop_cycle(color=resolved_colors)
 
     # Assume data passed has not been 'stacked', so stack it here.
     # We'll need a float buffer for the upcoming calculations.
