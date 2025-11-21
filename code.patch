@@ -1,0 +1,24 @@
+diff --git a/lib/matplotlib/colorbar.py b/lib/matplotlib/colorbar.py
+index c59b0ac815..7adfbf4959 100644
+--- a/lib/matplotlib/colorbar.py
++++ b/lib/matplotlib/colorbar.py
+@@ -651,8 +651,17 @@ class Colorbar:
+             if not self.drawedges:
+                 if len(self._y) >= self.n_rasterize:
+                     self.solids.set_rasterized(True)
+-        self.dividers.set_segments(
+-            np.dstack([X, Y])[1:-1] if self.drawedges else [])
++        # When extend is 'both', 'min', or 'max', include dividers at extremities
++        # where the extend triangles meet the main colorbar. Otherwise, skip them.
++        if self.drawedges:
++            dstack = np.dstack([X, Y])
++            if self.extend == 'neither':
++                segments = dstack[1:-1]
++            else:
++                segments = dstack[:-1]
++        else:
++            segments = []
++        self.dividers.set_segments(segments)
+ 
+     def _add_solids_patches(self, X, Y, C, mappable):
+         hatches = mappable.hatches * len(C)  # Have enough hatches.
