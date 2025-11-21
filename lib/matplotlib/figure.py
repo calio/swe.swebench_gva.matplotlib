@@ -3174,6 +3174,12 @@ None}, default: None
         from matplotlib import _pylab_helpers
         if self.canvas.manager in _pylab_helpers.Gcf.figs.values():
             state['_restore_to_pylab'] = True
+
+        # The _align_label_groups contains Grouper objects with weakref.ref
+        # objects which cannot be pickled. We exclude them from the state
+        # and reinitialize them in __setstate__.
+        state.pop("_align_label_groups", None)
+
         return state
 
     def __setstate__(self, state):
@@ -3189,6 +3195,10 @@ None}, default: None
 
         # re-initialise some of the unstored state information
         FigureCanvasBase(self)  # Set self.canvas.
+
+        # Reinitialize _align_label_groups which was excluded from pickle state
+        # because it contains Grouper objects with weakref.ref objects
+        self._align_label_groups = {"x": cbook.Grouper(), "y": cbook.Grouper()}
 
         if restore_to_pylab:
             # lazy import to avoid circularity

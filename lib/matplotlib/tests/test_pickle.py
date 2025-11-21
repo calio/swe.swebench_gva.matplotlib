@@ -282,3 +282,27 @@ def test_dynamic_norm():
 def test_vertexselector():
     line, = plt.plot([0, 1], picker=True)
     pickle.loads(pickle.dumps(VertexSelector(line)))
+
+
+def test_align_labels_pickle():
+    # Test that figures with aligned labels can be pickled
+    # Regression test for issue where align_labels() made figures unpicklable
+    fig = plt.figure()
+    ax1 = fig.add_subplot(211)
+    ax2 = fig.add_subplot(212)
+    ax1.plot([0, 1, 2, 3, 4], [40000, 4300, 4500, 4700, 4800])
+    ax1.set_ylabel('speed')
+    ax2.plot([0, 1, 2, 3, 4], [10, 11, 12, 13, 14])
+    ax2.set_ylabel('acc')
+
+    # This should not raise an error
+    fig.align_labels()
+    pkl = BytesIO()
+    pickle.dump(fig, pkl, pickle.HIGHEST_PROTOCOL)
+
+    # Verify unpickling works
+    loaded = pickle.loads(pkl.getbuffer())
+    assert len(loaded.axes) == 2
+    assert hasattr(loaded, '_align_label_groups')
+    assert 'x' in loaded._align_label_groups
+    assert 'y' in loaded._align_label_groups
