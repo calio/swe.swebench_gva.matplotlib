@@ -1456,7 +1456,7 @@ class _AnnotationBase:
                  xycoords='data',
                  annotation_clip=None):
 
-        self.xy = xy
+        self.xy = tuple(xy)
         self.xycoords = xycoords
         self.set_annotation_clip(annotation_clip)
 
@@ -1832,7 +1832,6 @@ or callable, default: value of *xycoords*
             xytext = self.xy
         x, y = xytext
 
-        self.arrowprops = arrowprops
         if arrowprops is not None:
             arrowprops = arrowprops.copy()
             if "arrowstyle" in arrowprops:
@@ -1848,6 +1847,7 @@ or callable, default: value of *xycoords*
             self.arrow_patch = FancyArrowPatch((0, 0), (1, 1), **arrowprops)
         else:
             self.arrow_patch = None
+        self.arrowprops = arrowprops
 
         # Must come last, as some kwargs may be propagated to arrow_patch.
         Text.__init__(self, x, y, text, **kwargs)

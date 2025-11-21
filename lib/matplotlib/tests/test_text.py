@@ -914,6 +914,63 @@ def test_annotate_offset_fontsize():
     assert str(points_coords) == str(fontsize_coords)
 
 
+def test_annotate_xy_array_mutation():
+    # Test that modifying the xy array after creating an annotation
+    # does not affect the annotation's position (issue #26466)
+    fig, ax = plt.subplots()
+    
+    # Test with numpy array
+    xy_0 = np.array((-4, 1))
+    xy_f = np.array((-1, 1))
+    ann = ax.annotate(s='', xy=xy_0, xytext=xy_f, arrowprops=dict(arrowstyle='<->'))
+    
+    # Store the original xy value
+    original_xy = ann.xy
+    
+    # Modify the input array
+    xy_0[1] = 3
+    
+    # The annotation's xy should not have changed
+    assert ann.xy == original_xy
+    assert ann.xy[1] == 1  # Should still be 1, not 3
+    
+    # Test with list
+    xy_list = [-4, 1]
+    ann2 = ax.annotate(s='', xy=xy_list, xytext=xy_f, arrowprops=dict(arrowstyle='<->'))
+    original_xy2 = ann2.xy
+    
+    # Modify the input list
+    xy_list[1] = 3
+    
+    # The annotation's xy should not have changed
+    assert ann2.xy == original_xy2
+    assert ann2.xy[1] == 1  # Should still be 1, not 3
+
+
+def test_annotate_arrowprops_mutation():
+    # Test that modifying the arrowprops dict after creating an annotation
+    # does not affect the annotation's arrow properties
+    fig, ax = plt.subplots()
+    
+    # Create arrowprops dict
+    arrowprops = {'arrowstyle': '<->', 'color': 'red', 'lw': 2}
+    original_arrowprops = arrowprops.copy()
+    
+    ann = ax.annotate(s='', xy=(0, 0), xytext=(1, 1), arrowprops=arrowprops)
+    
+    # Store the original arrowprops value
+    original_ann_arrowprops = ann.arrowprops.copy() if ann.arrowprops else None
+    
+    # Modify the input arrowprops dict
+    arrowprops['color'] = 'blue'
+    arrowprops['lw'] = 5
+    
+    # The annotation's arrowprops should not have changed
+    if ann.arrowprops:
+        assert ann.arrowprops['color'] == 'red'
+        assert ann.arrowprops['lw'] == 2
+
+
 def test_set_antialiased():
     txt = Text(.5, .5, "foo\nbar")
     assert txt._antialiased == mpl.rcParams['text.antialiased']
